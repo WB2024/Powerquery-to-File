@@ -24,14 +24,15 @@ python powerquery_to_file.py
 Path to Excel workbook: C:\path\to\Workbook.xlsx
 ```
 
-Output `.txt` files are written next to the workbook, one per query, e.g.:
+Output `.txt` files are written one per query into a subfolder next to the workbook, named `<Workbook> PQ text files`, e.g.:
 
 ```
 Workbook.xlsx
-BPSearch.txt
-BPGet.txt
-NominalCodes.txt
-...
+Workbook PQ text files/
+    BPSearch.txt
+    BPGet.txt
+    NominalCodes.txt
+    ...
 ```
 
 Each file contains just the query body (e.g. `let ... in ...`), matching what you'd see if you copied the query out of the Power Query Advanced Editor — no `shared QueryName =` wrapper, no trailing semicolon.

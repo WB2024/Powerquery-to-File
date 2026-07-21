@@ -5,9 +5,10 @@ Usage:
     python powerquery_to_file.py                  (prompts for a workbook path)
     python powerquery_to_file.py "C:\\path\\to\\Workbook.xlsx"
 
-Each query is written next to the workbook as "<QueryName>.txt", containing
-just the query body (no "shared Name =" wrapper, no trailing semicolon) --
-the same text you'd see in the Power Query Advanced Editor.
+Each query is written as "<QueryName>.txt", containing just the query body
+(no "shared Name =" wrapper, no trailing semicolon) -- the same text you'd
+see in the Power Query Advanced Editor. Files are written into a subfolder
+next to the workbook named "<Workbook> PQ text files".
 """
 
 import base64
@@ -130,7 +131,8 @@ def write_queries(queries: list[tuple[str, str]], output_dir: Path) -> None:
 def prompt_for_workbook_path() -> Path:
     print("Power Query -> File extractor")
     print("Extracts every Power Query in a workbook into individual .txt files\n"
-          "(saved next to the workbook, named after each query).\n")
+          "(saved into a 'PQ text files' subfolder next to the workbook,\n"
+          "named after each query).\n")
     while True:
         raw = input("Path to Excel workbook: ").strip().strip('"').strip("'")
         if not raw:
@@ -165,8 +167,11 @@ def run(workbook_path: Path) -> int:
         print("No queries found in this workbook.")
         return 0
 
-    print(f"Found {len(queries)} quer{'y' if len(queries) == 1 else 'ies'}. Writing to {workbook_path.parent}\n")
-    write_queries(queries, workbook_path.parent)
+    output_dir = workbook_path.parent / f"{workbook_path.stem} PQ text files"
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    print(f"Found {len(queries)} quer{'y' if len(queries) == 1 else 'ies'}. Writing to {output_dir}\n")
+    write_queries(queries, output_dir)
     print("\nDone.")
     return 0
 
