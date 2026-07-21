@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Excel workbooks and lock files (this tool operates on them, don't commit test files)
+*.xlsx
+*.xlsm
+*.xlsb
+~$*
+
+# Extracted query output
+*.txt
+
+# OS/editor cruft
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
